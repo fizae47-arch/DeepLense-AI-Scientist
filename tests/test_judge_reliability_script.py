@@ -247,7 +247,7 @@ def _e2(monkeypatch, tmp_path, record, top_k=2):
 
 
 def test_e2_gives_the_judge_the_prompt_of_a_one_round_search(monkeypatch, tmp_path):
-    metrics, _, search_prompts = _experiment_b(monkeypatch, tmp_path, [ROUND_1[:2] + ROUND_1[3:]])
+    metrics, _, search_prompts = _experiment_b(monkeypatch, tmp_path, [ROUND_1])
     report, prompt = _e2(monkeypatch, tmp_path, metrics)
     assert prompt == search_prompts[0]
     assert "600 training / 200 validation" in report["task"]
@@ -259,10 +259,10 @@ def test_e2_gives_the_judge_the_prompt_of_a_one_round_search(monkeypatch, tmp_pa
 def test_e2_gives_the_judge_the_round_one_prompt_of_a_two_round_search(
     monkeypatch, tmp_path, capsys
 ):
-    metrics, search, search_prompts = _experiment_b(monkeypatch, tmp_path, [ROUND_1, ROUND_2])
+    metrics, _, search_prompts = _experiment_b(monkeypatch, tmp_path, [ROUND_1, ROUND_2])
     assert len(search_prompts) == 2 and len(metrics["candidates"]) == 6
     # The top-level ranking is round 1's too; change it to see which one E2 records.
-    record = {**metrics, "round_records": search["round_records"], "judge_ranking": [0]}
+    record = {**metrics, "judge_ranking": [0]}
     report, prompt = _e2(monkeypatch, tmp_path, record)
     assert prompt == search_prompts[0]
     assert [c["name"] for c in report["candidates"]] == ["cnn_a", "cnn_b"]

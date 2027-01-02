@@ -214,7 +214,7 @@ DLENS_LLM=gpt-5.2 .venv/bin/python scripts/run_planner_reliability_v2.py \
 >   its judge saw in round 1.
 
 Ten architecture candidates taken verbatim from the pilot's `experiment_b`
-search, with the same prompt in all 20 trials.
+search, identical prompt, 20 trials.
 
 - **Mean pairwise Kendall tau 0.927** over all 190 ranking pairs
   (min 0.778, max 1.000, sd 0.051).
